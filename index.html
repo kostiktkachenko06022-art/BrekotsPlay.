@@ -5,90 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brekot — Мини-игры</title>
 <style>
+  :root {
+    --bg: #070b14;
+    --panel: #0f1625;
+    --panel-2: #131b2e;
+    --border: #1e2a44;
+    --accent: #5ab0ff;
+    --accent-2: #1a73e8;
+    --gold: #ffd166;
+    --green: #51cf66;
+    --red: #ff6b6b;
+    --text: #eaf2ff;
+    --muted: #8ea0c0;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { min-height: 100%; background: #0a0e1a; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; overflow-x: hidden; }
+  html, body {
+    min-height: 100%;
+    background: radial-gradient(circle at top, #0d1730 0%, #070b14 60%);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+  }
   #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
   .auth-screen { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .auth-card { background: #111827; border: 1px solid #1f2a44; border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; box-shadow: 0 0 50px rgba(0,0,0,0.7); }
-  .logo { font-size: 32px; font-weight: 900; text-align: center; margin-bottom: 6px; background: linear-gradient(90deg,#5ab0ff,#b3e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .subtitle { text-align: center; font-size: 13px; opacity: 0.6; margin-bottom: 20px; }
+  .auth-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px; width: 100%; max-width: 430px; box-shadow: 0 0 60px rgba(0,0,0,0.7); }
+  .logo { font-size: 34px; font-weight: 900; text-align: center; margin-bottom: 6px; background: linear-gradient(90deg,#5ab0ff,#b3e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 20px; }
   .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 12px; opacity: 0.6; margin-bottom: 4px; }
-  .field input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #1f2a44; background: #0b1220; color: #fff; font-size: 14px; outline: none; }
-  .field input:focus { border-color: #5ab0ff; }
-  .btn { background: #1c2438; color: #fff; border: 1px solid #2a3752; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .15s; }
-  .btn:hover { background: #26314d; }
-  .btn.blue { background: linear-gradient(135deg,#1a73e8,#0a4fc4); border: none; box-shadow: 0 0 18px rgba(26,115,232,0.45); }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; outline: none; }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(90,176,255,0.25); }
+  .btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .15s; }
+  .btn:hover { background: #1d2942; }
+  .btn.blue { background: linear-gradient(135deg, var(--accent-2), #0a4fc4); border: none; box-shadow: 0 0 18px rgba(26,115,232,0.45); }
   .btn.blue:hover { filter: brightness(1.15); }
   .btn.red { background: #c0392b; border-color: #c0392b; }
   .btn.green { background: #27ae60; border-color: #27ae60; }
+  .btn.gold { background: linear-gradient(135deg,#ffb347,#ffd166); color: #000; border: none; }
   .btn.full { width: 100%; padding: 12px; font-size: 15px; }
   .msg { font-size: 13px; margin-top: 10px; }
-  .msg.error { color: #ff6b6b; }
-  .msg.ok { color: #51cf66; }
-  .switch-link { text-align: center; font-size: 12px; opacity: 0.7; margin-top: 12px; }
-  .switch-link a { color: #5ab0ff; cursor: pointer; text-decoration: underline; }
+  .msg.error { color: var(--red); }
+  .msg.ok { color: var(--green); }
+  .switch-link { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .switch-link a { color: var(--accent); cursor: pointer; text-decoration: underline; }
 
   .app { position: relative; z-index: 2; min-height: 100vh; display: none; flex-direction: column; }
   .app.visible { display: flex; }
 
-  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #111827; border-bottom: 1px solid #1f2a44; flex-wrap: wrap; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(15,22,37,0.9); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px; backdrop-filter: blur(8px); }
   .topbar .logo { font-size: 22px; margin: 0; }
-  .stats { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .stat { background: #0b1220; border: 1px solid #1f2a44; border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
-  .stat span { color: #5ab0ff; }
-  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .stat span { color: var(--accent); }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-  .content { flex: 1; padding: 16px; max-width: 1000px; width: 100%; margin: 0 auto; }
+  .content { flex: 1; padding: 16px; max-width: 1050px; width: 100%; margin: 0 auto; }
   .screen { display: none; }
   .screen.active { display: block; }
 
   .nav-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .nav-tab { padding: 10px 18px; border-radius: 12px; border: 1px solid #1f2a44; background: #111827; color: #8ea0c0; font-weight: 800; cursor: pointer; font-size: 15px; }
-  .nav-tab.active { background: #1a73e8; color: #fff; border-color: #1a73e8; box-shadow: 0 0 16px rgba(26,115,232,0.5); }
+  .nav-tab { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-weight: 800; cursor: pointer; font-size: 15px; }
+  .nav-tab.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); box-shadow: 0 0 16px rgba(26,115,232,0.5); }
 
-  .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-  .game-card { background: #111827; border: 1px solid #1f2a44; border-radius: 16px; padding: 16px; cursor: pointer; transition: .15s; position: relative; }
-  .game-card:hover { border-color: #5ab0ff; box-shadow: 0 0 18px rgba(90,176,255,0.25); }
+  .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .game-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; transition: .15s; position: relative; }
+  .game-card:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(90,176,255,0.25); transform: translateY(-2px); }
   .game-card.locked { opacity: 0.5; cursor: not-allowed; }
   .game-card .icon { font-size: 32px; margin-bottom: 8px; }
   .game-card .title { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
-  .game-card .desc { font-size: 12px; opacity: 0.6; }
+  .game-card .desc { font-size: 12px; color: var(--muted); }
   .game-card .lock { position: absolute; top: 10px; right: 10px; font-size: 12px; background: #c0392b; padding: 3px 8px; border-radius: 8px; font-weight: 700; }
+  .game-card .mult { position: absolute; top: 10px; left: 10px; font-size: 11px; background: var(--accent-2); padding: 2px 6px; border-radius: 6px; font-weight: 700; }
 
-  .business-list { display: flex; flex-direction: column; gap: 10px; }
-  .biz-item { background: #111827; border: 1px solid #1f2a44; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .business-list, .upgrades-list { display: flex; flex-direction: column; gap: 10px; }
+  .biz-item { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .biz-item .name { font-weight: 800; }
-  .biz-item .info { font-size: 12px; opacity: 0.6; }
+  .biz-item .info { font-size: 12px; color: var(--muted); }
 
-  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .overlay.open { display: flex; }
-  .modal { background: #111827; border: 1px solid #1f2a44; border-radius: 18px; padding: 22px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
   .modal h2 { font-size: 18px; margin-bottom: 14px; }
+
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 800; margin-left: 6px; }
+  .badge.admin { background: #c0392b; }
+  .badge.verified { background: var(--accent-2); }
+  .badge.owner { background: linear-gradient(90deg,#ffb347,#ffd166); color: #000; }
+  .badge.mod { background: #4da3ff; }
 
   /* Мусорка */
   .trash-area { display: flex; flex-direction: column; gap: 14px; align-items: center; }
   .trash-reel { display: flex; gap: 10px; font-size: 40px; }
-  .trash-reel .slot { width: 70px; height: 70px; background: #0b1220; border: 1px solid #1f2a44; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .trash-reel .slot { width: 70px; height: 70px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
   .trash-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
   /* Кругляшок */
-  .circle-area { position: relative; width: 100%; height: 300px; background: #0b1220; border: 1px solid #1f2a44; border-radius: 14px; overflow: hidden; }
-  .circle-target { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: #5ab0ff; box-shadow: 0 0 20px rgba(90,176,255,0.7); cursor: pointer; transition: transform .08s; }
+  .circle-area { position: relative; width: 100%; height: 300px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .circle-target { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 20px rgba(90,176,255,0.7); cursor: pointer; transition: transform .08s; }
   .circle-target:active { transform: scale(0.85); }
 
-  /* Ёлка PvP */
+  /* Ёлка */
   .tree-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .tree-emoji { font-size: 120px; }
   .tree-decor { font-size: 28px; min-height: 34px; }
   .tree-toys-panel { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .tree-toy { font-size: 30px; cursor: pointer; padding: 6px; border-radius: 10px; border: 1px solid #1f2a44; background: #0b1220; }
-  .tree-toy:hover { border-color: #5ab0ff; }
+  .tree-toy { font-size: 30px; cursor: pointer; padding: 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+  .tree-toy:hover { border-color: var(--accent); }
+
+  /* Кубик */
+  .dice-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .dice { font-size: 100px; transition: transform .2s; }
+  .dice.rolling { animation: spin .3s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .upgrade-row { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .upgrade-row .u-name { font-weight: 800; }
+  .upgrade-row .u-info { font-size: 12px; color: var(--muted); }
+
+  .progress-bar { height: 10px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-bar > div { height: 100%; background: linear-gradient(90deg,#5ab0ff,#b3e5ff); }
+
+  /* Таймер до НГ */
+  .ny-timer {
+    background: rgba(15,22,37,0.7); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; margin-bottom: 16px; text-align: center;
+  }
+  .ny-title { font-size: 14px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 8px; }
+  .ny-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .ny-block { display: flex; flex-direction: column; align-items: center; min-width: 50px; }
+  .ny-num { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; text-shadow: 0 0 14px rgba(90,176,255,0.5); }
+  .ny-label { font-size: 10px; opacity: 0.6; letter-spacing: 1px; }
 </style>
 </head>
 <body>
-
 <canvas id="snow"></canvas>
 
 <!-- Экран входа -->
@@ -106,7 +156,7 @@
   </div>
 </div>
 
-<!-- Основное -->
+<!-- Основной интерфейс -->
 <div class="app" id="app">
   <div class="topbar">
     <div class="logo">🎮 Brekot</div>
@@ -114,17 +164,31 @@
       <div class="stat">💎 <span id="topBrekots">0</span></div>
       <div class="stat">✨ <span id="topXp">0</span> XP</div>
       <div class="stat">🏆 Ур. <span id="topLevel">1</span></div>
+      <div class="stat">🏅 <span id="topCups">0</span> кубков</div>
+      <div class="stat" id="myIdStat" style="display:none;">ID: <span id="myId"></span></div>
     </div>
     <div class="top-actions">
       <button class="btn" id="btnProfile">👤 Профиль</button>
+      <button class="btn" id="btnAdmin" style="display:none;">🛡 Админка</button>
       <button class="btn red" id="btnLogout">Выйти</button>
     </div>
   </div>
 
   <div class="content">
+    <div class="ny-timer">
+      <div class="ny-title">До Нового года</div>
+      <div class="ny-row">
+        <div class="ny-block"><div class="ny-num" id="nyD">00</div><div class="ny-label">ДНЕЙ</div></div>
+        <div class="ny-block"><div class="ny-num" id="nyH">00</div><div class="ny-label">ЧАСОВ</div></div>
+        <div class="ny-block"><div class="ny-num" id="nyM">00</div><div class="ny-label">МИНУТ</div></div>
+        <div class="ny-block"><div class="ny-num" id="nyS">00</div><div class="ny-label">СЕКУНД</div></div>
+      </div>
+    </div>
+
     <div class="nav-tabs">
       <button class="nav-tab active" data-screen="games">🎮 ИГРЫ</button>
       <button class="nav-tab" data-screen="business">🏢 БИЗНЕС</button>
+      <button class="nav-tab" data-screen="upgrades">⬆️ УЛУЧШЕНИЯ</button>
     </div>
 
     <div class="screen active" id="screen-games">
@@ -133,6 +197,10 @@
 
     <div class="screen" id="screen-business">
       <div class="business-list" id="businessList"></div>
+    </div>
+
+    <div class="screen" id="screen-upgrades">
+      <div class="upgrades-list" id="upgradesList"></div>
     </div>
   </div>
 </div>
@@ -161,6 +229,17 @@
   </div>
 </div>
 
+<!-- Админка -->
+<div class="overlay" id="adminOverlay">
+  <div class="modal">
+    <h2>🛡 Админка</h2>
+    <div id="adminBody"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+      <button class="btn" id="btnCloseAdmin">Закрыть</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
@@ -169,7 +248,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp,
-    collection, query, where, getDocs, addDoc, deleteDoc, onSnapshot
+    collection, getDocs
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -186,7 +265,9 @@
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  // Снег
+  const OWNER_UID = "EAljnD7ihRaSCJHxlvxcHXp2Jas1";
+
+  // ===== Снег =====
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
   let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
@@ -208,6 +289,20 @@
     requestAnimationFrame(drawSnow);
   }
   drawSnow();
+
+  // ===== Таймер до НГ =====
+  function updateNY() {
+    const now = new Date();
+    let target = new Date(now.getFullYear()+1, 0, 1, 0, 0, 0);
+    let diff = target - now;
+    if (diff <= 0) { target = new Date(target.getFullYear()+1, 0, 1, 0, 0, 0); diff = target - now; }
+    const totalSec = Math.floor(diff/1000);
+    document.getElementById('nyD').textContent = String(Math.floor(totalSec/86400)).padStart(2,'0');
+    document.getElementById('nyH').textContent = String(Math.floor((totalSec%86400)/3600)).padStart(2,'0');
+    document.getElementById('nyM').textContent = String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
+    document.getElementById('nyS').textContent = String(totalSec%60).padStart(2,'0');
+  }
+  updateNY(); setInterval(updateNY, 1000);
 
   let currentUser = null;
   let userData = null;
@@ -271,6 +366,7 @@
       updateUI();
       renderGames();
       renderBusiness();
+      renderUpgrades();
     } else {
       authScreen.style.display = 'flex';
       appEl.classList.remove('visible');
@@ -287,7 +383,12 @@
         brekots: 0,
         xp: 0,
         level: 1,
+        cups: 0,
+        games: {},
+        upgrades: {},
         business: {},
+        verified: user.uid === OWNER_UID,
+        role: user.uid === OWNER_UID ? 'owner' : 'user',
         createdAt: serverTimestamp()
       });
     }
@@ -297,9 +398,12 @@
   async function saveProgress() {
     if (!currentUser) return;
     await updateDoc(doc(db, 'Users', currentUser.uid), {
-      brekots: Math.floor(userData.brekots),
-      xp: Math.floor(userData.xp),
-      level: userData.level,
+      brekots: Math.floor(userData.brekots || 0),
+      xp: Math.floor(userData.xp || 0),
+      level: userData.level || 1,
+      cups: userData.cups || 0,
+      games: userData.games || {},
+      upgrades: userData.upgrades || {},
       business: userData.business || {}
     });
   }
@@ -309,6 +413,11 @@
     document.getElementById('topBrekots').textContent = Math.floor(userData.brekots || 0);
     document.getElementById('topXp').textContent = Math.floor(userData.xp || 0);
     document.getElementById('topLevel').textContent = userData.level || 1;
+    document.getElementById('topCups').textContent = userData.cups || 0;
+    document.getElementById('myId').textContent = currentUser.uid.slice(0, 8) + '...';
+    document.getElementById('myIdStat').style.display = 'flex';
+    const isOwner = currentUser.uid === OWNER_UID;
+    document.getElementById('btnAdmin').style.display = isOwner ? 'inline-block' : 'none';
   }
 
   function addBrekots(n) {
@@ -317,32 +426,30 @@
     updateUI();
     saveProgress();
   }
-
   function addXp(n) {
     userData.xp = (userData.xp || 0) + n;
-    while (userData.xp >= 100 && userData.level < 100) {
-      userData.xp -= 100;
-      userData.level++;
-    }
+    while (userData.xp >= 100 && userData.level < 100) { userData.xp -= 100; userData.level++; }
     updateUI();
     saveProgress();
   }
+  function addCups(n) { userData.cups = (userData.cups || 0) + n; updateUI(); saveProgress(); }
 
-  // Навигация
   document.querySelectorAll('.nav-tab').forEach(tab => {
     tab.onclick = () => {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen-' + tab.dataset.screen).classList.add('active');
+      if (tab.dataset.screen === 'upgrades') renderUpgrades();
+      if (tab.dataset.screen === 'business') renderBusiness();
     };
   });
 
-  // Игры
   const GAMES = [
     { id: 'trash', icon: '🗑️', title: 'Мусорка', desc: 'Ставь Brekot и выбивай приз', level: 1 },
     { id: 'circle', icon: '⭕', title: 'Кругляшок', desc: 'Успей нажать, до 20 Brekot', level: 3 },
-    { id: 'tree', icon: '🎄', title: 'Ёлка PvP', desc: 'Наряди ёлку быстрее соперника', level: 5 }
+    { id: 'tree', icon: '🎄', title: 'Ёлка PvP', desc: 'Наряди ёлку быстрее соперника', level: 5 },
+    { id: 'dice', icon: '🎲', title: 'Кубик удачи', desc: 'Брось кубик и умножь ставку', level: 8 }
   ];
 
   function renderGames() {
@@ -350,63 +457,56 @@
     grid.innerHTML = '';
     GAMES.forEach(g => {
       const locked = (userData?.level || 1) < g.level;
+      const mult = 1 + ((userData?.upgrades?.[g.id] || 0) * 0.1);
       const card = document.createElement('div');
       card.className = 'game-card' + (locked ? ' locked' : '');
       card.innerHTML = `
         <div class="icon">${g.icon}</div>
         <div class="title">${g.title}</div>
         <div class="desc">${g.desc}</div>
-        ${locked ? `<div class="lock">Ур. ${g.level}</div>` : ''}`;
+        ${locked ? `<div class="lock">Ур. ${g.level}</div>` : `<div class="mult">x${mult.toFixed(1)}</div>`}`;
       if (!locked) card.onclick = () => openGame(g.id);
       grid.appendChild(card);
     });
   }
 
-  // Модалка игры
   const gameOverlay = document.getElementById('gameOverlay');
   const gameTitle = document.getElementById('gameTitle');
   const gameBody = document.getElementById('gameBody');
-  document.getElementById('btnCloseGame').onclick = () => {
-    gameOverlay.classList.remove('open');
-    gameBody.innerHTML = '';
-  };
+  document.getElementById('btnCloseGame').onclick = () => { gameOverlay.classList.remove('open'); gameBody.innerHTML = ''; };
 
   function openGame(id) {
     gameOverlay.classList.add('open');
     if (id === 'trash') startTrash();
     if (id === 'circle') startCircle();
     if (id === 'tree') startTree();
+    if (id === 'dice') startDice();
   }
 
-  // ===== МУСОРКА =====
+  // Мусорка
   function startTrash() {
     gameTitle.textContent = '🗑️ Мусорка';
+    const mult = 1 + ((userData?.upgrades?.trash || 0) * 0.1);
     gameBody.innerHTML = `
       <div class="trash-area">
         <div class="trash-reel"><div class="slot">🗑️</div><div class="slot">🗑️</div><div class="slot">🗑️</div></div>
-        <div class="trash-controls">
-          <button class="btn blue" id="trashSpin">Крутить (10 💎)</button>
-        </div>
-        <div class="msg" id="trashMsg"></div>
+        <div class="trash-controls"><button class="btn blue" id="trashSpin">Крутить (10 💎)</button></div>
+        <div class="msg" id="trashMsg">Множитель: x${mult.toFixed(1)}</div>
       </div>`;
     document.getElementById('trashSpin').onclick = () => {
-      if ((userData.brekots || 0) < 10) {
-        document.getElementById('trashMsg').textContent = 'Недостаточно Brekot';
-        return;
-      }
+      if ((userData.brekots || 0) < 10) { document.getElementById('trashMsg').textContent = 'Недостаточно Brekot'; return; }
       addBrekots(-10);
       const symbols = ['🗑️','🍕','💎','❄️','🎁'];
       let count = 0;
       const interval = setInterval(() => {
-        document.querySelectorAll('.trash-reel .slot').forEach(s => {
-          s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
-        });
+        document.querySelectorAll('.trash-reel .slot').forEach(s => s.textContent = symbols[Math.floor(Math.random()*symbols.length)]);
         count++;
         if (count >= 12) {
           clearInterval(interval);
           const win = symbols[Math.floor(Math.random()*symbols.length)];
           document.querySelectorAll('.trash-reel .slot').forEach(s => s.textContent = win);
-          const prize = Math.random() < 0.3 ? 20 : 0;
+          const base = Math.random() < 0.3 ? 20 : 0;
+          const prize = Math.floor(base * mult);
           if (prize > 0) { addBrekots(prize); addXp(5); }
           document.getElementById('trashMsg').textContent = prize > 0 ? `Выигрыш: +${prize} 💎` : 'Пусто 😢';
         }
@@ -414,120 +514,28 @@
     };
   }
 
-  // ===== КРУГЛЯШОК =====
+  // Кругляшок
   function startCircle() {
     gameTitle.textContent = '⭕ Кругляшок';
+    const mult = 1 + ((userData?.upgrades?.circle || 0) * 0.1);
     gameBody.innerHTML = `
-      <div class="circle-area" id="circleArea">
-        <div class="circle-target" id="circleTarget" style="left:120px; top:120px;"></div>
-      </div>
-      <div class="msg" id="circleMsg">Успей нажать на кружок!</div>`;
+      <div class="circle-area" id="circleArea"><div class="circle-target" id="circleTarget" style="left:120px; top:120px;"></div></div>
+      <div class="msg" id="circleMsg">Успей нажать на кружок! Множитель: x${mult.toFixed(1)}</div>`;
     let score = 0;
     const target = document.getElementById('circleTarget');
     target.onclick = () => {
       score++;
-      addBrekots(1);
+      addBrekots(Math.floor(1 * mult));
       addXp(1);
       moveTarget();
-      if (score >= 20) {
-        document.getElementById('circleMsg').textContent = 'Максимум 20 💎! Молодец!';
-        target.style.display = 'none';
-      }
+      if (score >= 20) { document.getElementById('circleMsg').textContent = 'Максимум 20 💎! Молодец!'; addCups(1); target.style.display = 'none'; }
     };
     function moveTarget() {
       const area = document.getElementById('circleArea');
-      const x = Math.random() * (area.clientWidth - 60);
-      const y = Math.random() * (area.clientHeight - 60);
-      target.style.left = x + 'px';
-      target.style.top = y + 'px';
+      target.style.left = Math.random() * (area.clientWidth - 60) + 'px';
+      target.style.top = Math.random() * (area.clientHeight - 60) + 'px';
     }
     moveTarget();
   }
 
-  // ===== ЁЛКА PvP (упрощённо) =====
-  function startTree() {
-    gameTitle.textContent = '🎄 Ёлка PvP';
-    gameBody.innerHTML = `
-      <div class="tree-area">
-        <div class="tree-emoji" id="treeEmoji">🎄</div>
-        <div class="tree-decor" id="treeDecor"></div>
-        <div class="tree-toys-panel">
-          <div class="tree-toy" data-toy="🎁">🎁</div>
-          <div class="tree-toy" data-toy="⭐">⭐</div>
-          <div class="tree-toy" data-toy="🔔">🔔</div>
-        </div>
-        <div class="msg" id="treeMsg">Ждём соперника...</div>
-      </div>`;
-    // Упрощённо: без реального PvP, просто наряди ёлку за 10 кликов
-    let decorated = 0;
-    document.querySelectorAll('.tree-toy').forEach(toy => {
-      toy.onclick = () => {
-        decorated++;
-        document.getElementById('treeDecor').textContent += toy.dataset.toy;
-        addXp(2);
-        if (decorated >= 5) {
-          addBrekots(15);
-          document.getElementById('treeMsg').textContent = 'Ёлка наряжена! +15 💎';
-        }
-      };
-    });
-  }
-
-  // ===== БИЗНЕС =====
-  const BUSINESS_ITEMS = [
-    { id: 'small', name: '🏢 Малый бизнес', desc: 'Приносит 100 Brekot/мин', cost: 1000 },
-    { id: 'neural', name: '🤖 Нейросеть', desc: 'Риск запрета 5% → переработка 1000 Brekot', cost: 5000 },
-    { id: 'factory', name: '🏭 Завод', desc: 'Приносит 10 000 Brekot/мин', cost: 25000 }
-  ];
-
-  function renderBusiness() {
-    const list = document.getElementById('businessList');
-    list.innerHTML = '';
-    BUSINESS_ITEMS.forEach(b => {
-      const owned = userData?.business?.[b.id];
-      const div = document.createElement('div');
-      div.className = 'biz-item';
-      div.innerHTML = `
-        <div>
-          <div class="name">${b.name}</div>
-          <div class="info">${b.desc} · Стоимость: ${b.cost} 💎</div>
-        </div>
-        <button class="btn ${owned ? 'green' : 'blue'}">${owned ? 'Куплено' : 'Купить'}</button>`;
-      if (!owned) {
-        div.querySelector('button').onclick = () => {
-          if ((userData.brekots || 0) < b.cost) { alert('Недостаточно Brekot'); return; }
-          addBrekots(-b.cost);
-          userData.business = userData.business || {};
-          userData.business[b.id] = true;
-          saveProgress();
-          renderBusiness();
-        };
-      }
-      list.appendChild(div);
-    });
-  }
-
-  // Профиль
-  const profileOverlay = document.getElementById('profileOverlay');
-  document.getElementById('btnProfile').onclick = () => {
-    document.getElementById('profileName').value = currentUser.displayName || '';
-    document.getElementById('profileMsg').textContent = '';
-    profileOverlay.classList.add('open');
-  };
-  document.getElementById('btnCloseProfile').onclick = () => profileOverlay.classList.remove('open');
-  document.getElementById('btnSaveProfile').onclick = async () => {
-    const name = document.getElementById('profileName').value.trim();
-    const msg = document.getElementById('profileMsg');
-    msg.textContent = '';
-    try {
-      if (name) await updateProfile(currentUser, { displayName: name });
-      await updateDoc(doc(db, 'Users', currentUser.uid), { name: name || currentUser.displayName });
-      msg.textContent = 'Сохранено'; msg.className = 'msg ok';
-      setTimeout(() => profileOverlay.classList.remove('open'), 700);
-    } catch (e) { msg.textContent = e.message; msg.className = 'msg error'; }
-  };
-
-  document.getElementById('btnLogout').onclick = () => signOut(auth);
-</script>
-</body>
- </html>
+  //
