@@ -6,112 +6,85 @@
 <title>Brekot — Мини-игры</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { min-height: 100%; background: #0b1020; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; overflow-x: hidden; }
+  html, body { min-height: 100%; background: #0a0e1a; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; overflow-x: hidden; }
   #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-  .auth-screen {
-    position: relative; z-index: 2; min-height: 100vh;
-    display: flex; align-items: center; justify-content: center; padding: 16px;
-  }
-  .auth-card {
-    background: #111a2e; border: 1px solid #223155; border-radius: 20px;
-    padding: 26px; width: 100%; max-width: 420px; box-shadow: 0 0 50px rgba(0,0,0,0.7);
-  }
-  .logo {
-    font-size: 30px; font-weight: 900; text-align: center; margin-bottom: 6px;
-    background: linear-gradient(90deg,#5ab0ff,#b3e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .subtitle { text-align: center; font-size: 13px; opacity: 0.6; margin-bottom: 18px; }
-  .field { margin-bottom: 10px; }
+  .auth-screen { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .auth-card { background: #111827; border: 1px solid #1f2a44; border-radius: 20px; padding: 28px; width: 100%; max-width: 420px; box-shadow: 0 0 50px rgba(0,0,0,0.7); }
+  .logo { font-size: 32px; font-weight: 900; text-align: center; margin-bottom: 6px; background: linear-gradient(90deg,#5ab0ff,#b3e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { text-align: center; font-size: 13px; opacity: 0.6; margin-bottom: 20px; }
+  .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12px; opacity: 0.6; margin-bottom: 4px; }
-  .field input, .field select {
-    width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #223155;
-    background: #0b1220; color: #fff; font-size: 14px; outline: none;
-  }
-  .field input:focus, .field select:focus { border-color: #5ab0ff; }
-  .btn {
-    background: #1c2438; color: #fff; border: 1px solid #2a3752; border-radius: 10px;
-    padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .15s;
-  }
+  .field input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #1f2a44; background: #0b1220; color: #fff; font-size: 14px; outline: none; }
+  .field input:focus { border-color: #5ab0ff; }
+  .btn { background: #1c2438; color: #fff; border: 1px solid #2a3752; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .15s; }
   .btn:hover { background: #26314d; }
   .btn.blue { background: linear-gradient(135deg,#1a73e8,#0a4fc4); border: none; box-shadow: 0 0 18px rgba(26,115,232,0.45); }
   .btn.blue:hover { filter: brightness(1.15); }
   .btn.red { background: #c0392b; border-color: #c0392b; }
   .btn.green { background: #27ae60; border-color: #27ae60; }
   .btn.full { width: 100%; padding: 12px; font-size: 15px; }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .msg { font-size: 13px; margin-top: 8px; }
+  .msg { font-size: 13px; margin-top: 10px; }
   .msg.error { color: #ff6b6b; }
   .msg.ok { color: #51cf66; }
   .switch-link { text-align: center; font-size: 12px; opacity: 0.7; margin-top: 12px; }
   .switch-link a { color: #5ab0ff; cursor: pointer; text-decoration: underline; }
 
-  .game { position: relative; z-index: 2; display: none; min-height: 100vh; flex-direction: column; }
-  .game.visible { display: flex; }
+  .app { position: relative; z-index: 2; min-height: 100vh; display: none; flex-direction: column; }
+  .app.visible { display: flex; }
 
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 16px; background: #111a2e; border-bottom: 1px solid #223155; flex-wrap: wrap;
-  }
-  .topbar .logo { font-size: 20px; margin: 0; }
-  .stats { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 800; font-size: 14px; }
-  .stat { display: flex; align-items: center; gap: 5px; }
-  .stat .val { color: #ffd166; }
-  .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #111827; border-bottom: 1px solid #1f2a44; flex-wrap: wrap; gap: 10px; }
+  .topbar .logo { font-size: 22px; margin: 0; }
+  .stats { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .stat { background: #0b1220; border: 1px solid #1f2a44; border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+  .stat span { color: #5ab0ff; }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-  .content { flex: 1; padding: 16px; max-width: 1000px; margin: 0 auto; width: 100%; }
+  .content { flex: 1; padding: 16px; max-width: 1000px; width: 100%; margin: 0 auto; }
   .screen { display: none; }
   .screen.active { display: block; }
-  .screen-title { font-size: 22px; font-weight: 900; margin-bottom: 14px; }
 
-  .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .game-card {
-    background: #111a2e; border: 1px solid #223155; border-radius: 14px; padding: 16px;
-    cursor: pointer; transition: .15s; position: relative; overflow: hidden;
-  }
+  .nav-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .nav-tab { padding: 10px 18px; border-radius: 12px; border: 1px solid #1f2a44; background: #111827; color: #8ea0c0; font-weight: 800; cursor: pointer; font-size: 15px; }
+  .nav-tab.active { background: #1a73e8; color: #fff; border-color: #1a73e8; box-shadow: 0 0 16px rgba(26,115,232,0.5); }
+
+  .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .game-card { background: #111827; border: 1px solid #1f2a44; border-radius: 16px; padding: 16px; cursor: pointer; transition: .15s; position: relative; }
   .game-card:hover { border-color: #5ab0ff; box-shadow: 0 0 18px rgba(90,176,255,0.25); }
   .game-card.locked { opacity: 0.5; cursor: not-allowed; }
-  .game-card .icon { font-size: 36px; margin-bottom: 8px; }
-  .game-card .name { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+  .game-card .icon { font-size: 32px; margin-bottom: 8px; }
+  .game-card .title { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
   .game-card .desc { font-size: 12px; opacity: 0.6; }
-  .game-card .level-req { font-size: 11px; color: #ff6b6b; margin-top: 6px; font-weight: 700; }
+  .game-card .lock { position: absolute; top: 10px; right: 10px; font-size: 12px; background: #c0392b; padding: 3px 8px; border-radius: 8px; font-weight: 700; }
 
   .business-list { display: flex; flex-direction: column; gap: 10px; }
-  .biz-item {
-    background: #111a2e; border: 1px solid #223155; border-radius: 12px; padding: 14px;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-  }
-  .biz-item .info { flex: 1; min-width: 200px; }
+  .biz-item { background: #111827; border: 1px solid #1f2a44; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .biz-item .name { font-weight: 800; }
-  .biz-item .desc { font-size: 12px; opacity: 0.6; }
-  .biz-item .lvl { font-size: 11px; color: #5ab0ff; font-weight: 700; }
-
-  .profile-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #223155; font-size: 14px; }
-  .profile-row span:first-child { opacity: 0.6; }
+  .biz-item .info { font-size: 12px; opacity: 0.6; }
 
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .overlay.open { display: flex; }
-  .modal { background: #111a2e; border: 1px solid #223155; border-radius: 18px; padding: 22px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; }
+  .modal { background: #111827; border: 1px solid #1f2a44; border-radius: 18px; padding: 22px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
   .modal h2 { font-size: 18px; margin-bottom: 14px; }
 
-  /* Круглая кастомная галочка */
-  .verified-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: linear-gradient(135deg,#5ab0ff,#1a73e8);
-    box-shadow: 0 0 10px rgba(90,176,255,0.8);
-    margin-left: 6px; vertical-align: middle;
-  }
-  .verified-badge svg { width: 11px; height: 11px; }
+  /* Мусорка */
+  .trash-area { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .trash-reel { display: flex; gap: 10px; font-size: 40px; }
+  .trash-reel .slot { width: 70px; height: 70px; background: #0b1220; border: 1px solid #1f2a44; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .trash-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
-  /* Админка */
-  .admin-user { border: 1px solid #223155; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #0d1628; }
-  .admin-user .name { font-weight: 800; }
-  .admin-user .meta { font-size: 11px; opacity: 0.5; margin: 3px 0 8px; word-break: break-all; }
-  .admin-user .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .admin-user .actions .btn { padding: 6px 10px; font-size: 12px; }
-  .admin-inputs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-  .admin-inputs input { width: 90px; padding: 6px 8px; border-radius: 8px; border: 1px solid #223155; background: #0b1220; color: #fff; font-size: 12px; }
+  /* Кругляшок */
+  .circle-area { position: relative; width: 100%; height: 300px; background: #0b1220; border: 1px solid #1f2a44; border-radius: 14px; overflow: hidden; }
+  .circle-target { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: #5ab0ff; box-shadow: 0 0 20px rgba(90,176,255,0.7); cursor: pointer; transition: transform .08s; }
+  .circle-target:active { transform: scale(0.85); }
+
+  /* Ёлка PvP */
+  .tree-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tree-emoji { font-size: 120px; }
+  .tree-decor { font-size: 28px; min-height: 34px; }
+  .tree-toys-panel { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .tree-toy { font-size: 30px; cursor: pointer; padding: 6px; border-radius: 10px; border: 1px solid #1f2a44; background: #0b1220; }
+  .tree-toy:hover { border-color: #5ab0ff; }
 </style>
 </head>
 <body>
@@ -122,50 +95,55 @@
 <div class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="logo">🎮 Brekot</div>
-    <div class="subtitle">Мини-игры и заработок</div>
-
-    <div id="registerFields" style="display:none;">
-      <div class="field"><label>Имя</label><input id="regName" placeholder="Ваше имя"></div>
-    </div>
+    <div class="subtitle">Мини-игры, бизнес и Brekot</div>
+    <div class="field" id="nameField" style="display:none;"><label>Имя</label><input id="regName" placeholder="Ваше имя"></div>
     <div class="field"><label>Почта</label><input id="authEmail" type="email" placeholder="email@example.com"></div>
     <div class="field"><label>Пароль</label><input id="authPass" type="password" placeholder="••••••••"></div>
     <div class="field" id="repeatField" style="display:none;"><label>Повторить пароль</label><input id="authPass2" type="password" placeholder="••••••••"></div>
-
     <div class="msg" id="authMsg"></div>
     <button class="btn blue full" id="btnAuthSubmit" style="margin-top:10px;">Войти</button>
-    <div class="switch-link">
-      <span id="switchText">Нет аккаунта?</span> <a id="switchAuth">Зарегистрироваться</a>
-    </div>
+    <div class="switch-link"><span id="switchText">Нет аккаунта?</span> <a id="switchAuth">Зарегистрироваться</a></div>
   </div>
 </div>
 
-<!-- Игра -->
-<div class="game" id="game">
+<!-- Основное -->
+<div class="app" id="app">
   <div class="topbar">
     <div class="logo">🎮 Brekot</div>
     <div class="stats">
-      <div class="stat">💰 <span class="val" id="statBrekots">0</span> Brekot</div>
-      <div class="stat">⭐ <span class="val" id="statXp">0</span> XP</div>
-      <div class="stat">🏆 Ур. <span class="val" id="statLevel">1</span></div>
+      <div class="stat">💎 <span id="topBrekots">0</span></div>
+      <div class="stat">✨ <span id="topXp">0</span> XP</div>
+      <div class="stat">🏆 Ур. <span id="topLevel">1</span></div>
     </div>
     <div class="top-actions">
-      <button class="btn" id="btnNavGames">ИГРЫ</button>
-      <button class="btn" id="btnNavBusiness">БИЗНЕС</button>
-      <button class="btn" id="btnAdmin" style="display:none;">🛡 Админка</button>
       <button class="btn" id="btnProfile">👤 Профиль</button>
       <button class="btn red" id="btnLogout">Выйти</button>
     </div>
   </div>
 
   <div class="content">
-    <div class="screen active" id="screenGames">
-      <div class="screen-title">🎮 Мини-игры</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-screen="games">🎮 ИГРЫ</button>
+      <button class="nav-tab" data-screen="business">🏢 БИЗНЕС</button>
+    </div>
+
+    <div class="screen active" id="screen-games">
       <div class="games-grid" id="gamesGrid"></div>
     </div>
 
-    <div class="screen" id="screenBusiness">
-      <div class="screen-title">🏢 Бизнес</div>
+    <div class="screen" id="screen-business">
       <div class="business-list" id="businessList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка игры -->
+<div class="overlay" id="gameOverlay">
+  <div class="modal">
+    <h2 id="gameTitle">Игра</h2>
+    <div id="gameBody"></div>
+    <div class="modal-actions" style="margin-top:14px; display:flex; justify-content:flex-end;">
+      <button class="btn" id="btnCloseGame">Закрыть</button>
     </div>
   </div>
 </div>
@@ -173,27 +151,12 @@
 <!-- Профиль -->
 <div class="overlay" id="profileOverlay">
   <div class="modal">
-    <h2>Профиль <span id="profileBadge"></span></h2>
-    <div id="profileInfo"></div>
-    <div class="field" style="margin-top:12px;">
-      <label>Новое имя</label>
-      <input id="profileName" placeholder="Ваше имя">
-    </div>
+    <h2>Профиль</h2>
+    <div class="field"><label>Имя</label><input id="profileName"></div>
     <div class="msg" id="profileMsg"></div>
     <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
       <button class="btn" id="btnCloseProfile">Закрыть</button>
       <button class="btn blue" id="btnSaveProfile">Сохранить</button>
-    </div>
-  </div>
-</div>
-
-<!-- Админка -->
-<div class="overlay" id="adminOverlay">
-  <div class="modal">
-    <h2>🛡 Админ-панель</h2>
-    <div id="adminList" style="max-height:60vh; overflow-y:auto;"></div>
-    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
-      <button class="btn" id="btnCloseAdmin">Закрыть</button>
     </div>
   </div>
 </div>
@@ -205,25 +168,23 @@
     onAuthStateChanged, signOut, updateProfile
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
-    getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, onSnapshot, deleteDoc
+    getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp,
+    collection, query, where, getDocs, addDoc, deleteDoc, onSnapshot
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyDMnvggVnsdfy7UJ7aHsW5mru11c6kHuuo",
-    authDomain: "krutoy-60c4d.firebaseapp.com",
-    projectId: "krutoy-60c4d",
-    storageBucket: "krutoy-60c4d.firebasestorage.app",
-    messagingSenderId: "645259380507",
-    appId: "1:645259380507:web:0434a37172e815388af5be",
-    measurementId: "G-5Y81BPCCCP"
+    apiKey: "AIzaSyDC9J0y1D-UOTMqLr42kP-KidUjZTxcRcQ",
+    authDomain: "bomscripts.firebaseapp.com",
+    projectId: "bomscripts",
+    storageBucket: "bomscripts.firebasestorage.app",
+    messagingSenderId: "240172640338",
+    appId: "1:240172640338:web:6a61b65918dbc191d7978b",
+    measurementId: "G-JWF80LPHKJ"
   };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-
-  // Твой UID (админ)
-  const OWNER_UID = "Wj6pbnJz1qN6mbpz6AXkvQUs5HN2";
 
   // Снег
   const canvas = document.getElementById('snow');
@@ -231,9 +192,9 @@
   let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
   window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
   const flakes = [];
-  for (let i = 0; i < 100; i++) flakes.push({
+  for (let i = 0; i < 120; i++) flakes.push({
     x: Math.random()*W, y: Math.random()*H, r: Math.random()*2+0.5,
-    vy: Math.random()*1.2+0.4, vx: Math.random()*0.4-0.2, o: Math.random()*0.5+0.2
+    vy: Math.random()*1.3+0.4, vx: Math.random()*0.5-0.25, o: Math.random()*0.5+0.25
   });
   function drawSnow() {
     ctx.clearRect(0,0,W,H);
@@ -248,47 +209,29 @@
   }
   drawSnow();
 
-  // Галочка SVG
-  const VERIFIED_SVG = `<span class="verified-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
-
-  const GAMES = [
-    { id: 'trash', icon: '🗑️', name: 'Мусорка', desc: 'Ставь Brekot — выбивай приз', levelReq: 1 },
-    { id: 'circle', icon: '⭕', name: 'Успей нажать', desc: 'Лови кругляшок, до 20 Brekot', levelReq: 2 },
-    { id: 'tree', icon: '🎄', name: 'Наряди ёлку', desc: 'PvP: кто быстрее украсит', levelReq: 3 },
-    { id: 'slot', icon: '🎰', name: 'Слоты', desc: 'Крути барабаны', levelReq: 5 },
-    { id: 'miner', icon: '⛏️', name: 'Шахтёр', desc: 'Копай и собирай', levelReq: 8 },
-  ];
-
-  const BUSINESS = [
-    { id: 'shop', name: 'Ларёк', desc: 'Начальный бизнес', baseCost: 100, income: 100 },
-    { id: 'cafe', name: 'Кафе', desc: 'Нейросеть варит кофе', baseCost: 500, income: 250 },
-    { id: 'net', name: 'Нейросеть', desc: 'Место + железо + модель + защита', baseCost: 1000, income: 500 },
-  ];
-
   let currentUser = null;
   let userData = null;
-  let unsub = null;
+  let authMode = 'login';
 
   const authScreen = document.getElementById('authScreen');
-  const gameEl = document.getElementById('game');
-  const registerFields = document.getElementById('registerFields');
+  const appEl = document.getElementById('app');
+  const nameField = document.getElementById('nameField');
   const repeatField = document.getElementById('repeatField');
   const authMsg = document.getElementById('authMsg');
   const btnAuthSubmit = document.getElementById('btnAuthSubmit');
   const switchAuth = document.getElementById('switchAuth');
   const switchText = document.getElementById('switchText');
-  let authMode = 'login';
 
   function setAuthMode(mode) {
     authMode = mode;
     if (mode === 'register') {
-      registerFields.style.display = 'block';
+      nameField.style.display = 'block';
       repeatField.style.display = 'block';
       btnAuthSubmit.textContent = 'Зарегистрироваться';
       switchText.textContent = 'Уже есть аккаунт?';
       switchAuth.textContent = 'Войти';
     } else {
-      registerFields.style.display = 'none';
+      nameField.style.display = 'none';
       repeatField.style.display = 'none';
       btnAuthSubmit.textContent = 'Войти';
       switchText.textContent = 'Нет аккаунта?';
@@ -323,14 +266,14 @@
     currentUser = user;
     if (user) {
       authScreen.style.display = 'none';
-      gameEl.classList.add('visible');
+      appEl.classList.add('visible');
       await ensureUserDoc(user);
-      startUserListener(user.uid);
-      document.getElementById('btnAdmin').style.display = (user.uid === OWNER_UID) ? 'inline-block' : 'none';
+      updateUI();
+      renderGames();
+      renderBusiness();
     } else {
       authScreen.style.display = 'flex';
-      gameEl.classList.remove('visible');
-      if (unsub) { unsub(); unsub = null; }
+      appEl.classList.remove('visible');
     }
   });
 
@@ -344,169 +287,247 @@
         brekots: 0,
         xp: 0,
         level: 1,
-        games: ['trash'],
         business: {},
-        verified: user.uid === OWNER_UID,
-        createdAt: new Date()
+        createdAt: serverTimestamp()
       });
     }
+    userData = (await getDoc(ref)).data();
   }
 
-  function startUserListener(uid) {
-    if (unsub) unsub();
-    unsub = onSnapshot(doc(db, 'Users', uid), (snap) => {
-      if (!snap.exists()) return;
-      userData = snap.data();
-      renderUI();
+  async function saveProgress() {
+    if (!currentUser) return;
+    await updateDoc(doc(db, 'Users', currentUser.uid), {
+      brekots: Math.floor(userData.brekots),
+      xp: Math.floor(userData.xp),
+      level: userData.level,
+      business: userData.business || {}
     });
   }
 
-  function renderUI() {
+  function updateUI() {
     if (!userData) return;
-    document.getElementById('statBrekots').textContent = userData.brekots || 0;
-    document.getElementById('statXp').textContent = userData.xp || 0;
-    document.getElementById('statLevel').textContent = userData.level || 1;
-    renderGames();
-    renderBusiness();
+    document.getElementById('topBrekots').textContent = Math.floor(userData.brekots || 0);
+    document.getElementById('topXp').textContent = Math.floor(userData.xp || 0);
+    document.getElementById('topLevel').textContent = userData.level || 1;
   }
 
-  function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+  function addBrekots(n) {
+    userData.brekots = (userData.brekots || 0) + n;
+    if (userData.brekots < 0) userData.brekots = 0;
+    updateUI();
+    saveProgress();
   }
-  document.getElementById('btnNavGames').onclick = () => showScreen('screenGames');
-  document.getElementById('btnNavBusiness').onclick = () => showScreen('screenBusiness');
+
+  function addXp(n) {
+    userData.xp = (userData.xp || 0) + n;
+    while (userData.xp >= 100 && userData.level < 100) {
+      userData.xp -= 100;
+      userData.level++;
+    }
+    updateUI();
+    saveProgress();
+  }
+
+  // Навигация
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + tab.dataset.screen).classList.add('active');
+    };
+  });
+
+  // Игры
+  const GAMES = [
+    { id: 'trash', icon: '🗑️', title: 'Мусорка', desc: 'Ставь Brekot и выбивай приз', level: 1 },
+    { id: 'circle', icon: '⭕', title: 'Кругляшок', desc: 'Успей нажать, до 20 Brekot', level: 3 },
+    { id: 'tree', icon: '🎄', title: 'Ёлка PvP', desc: 'Наряди ёлку быстрее соперника', level: 5 }
+  ];
 
   function renderGames() {
     const grid = document.getElementById('gamesGrid');
     grid.innerHTML = '';
-    const level = userData.level || 1;
     GAMES.forEach(g => {
-      const unlocked = (userData.games || []).includes(g.id) || level >= g.levelReq;
+      const locked = (userData?.level || 1) < g.level;
       const card = document.createElement('div');
-      card.className = 'game-card' + (unlocked ? '' : ' locked');
+      card.className = 'game-card' + (locked ? ' locked' : '');
       card.innerHTML = `
         <div class="icon">${g.icon}</div>
-        <div class="name">${g.name}</div>
+        <div class="title">${g.title}</div>
         <div class="desc">${g.desc}</div>
-        ${unlocked ? '' : `<div class="level-req">🔒 Откроется на ${g.levelReq} уровне</div>`}
-      `;
-      if (unlocked) card.onclick = () => alert('Игра "' + g.name + '" скоро появится!');
+        ${locked ? `<div class="lock">Ур. ${g.level}</div>` : ''}`;
+      if (!locked) card.onclick = () => openGame(g.id);
       grid.appendChild(card);
     });
   }
 
+  // Модалка игры
+  const gameOverlay = document.getElementById('gameOverlay');
+  const gameTitle = document.getElementById('gameTitle');
+  const gameBody = document.getElementById('gameBody');
+  document.getElementById('btnCloseGame').onclick = () => {
+    gameOverlay.classList.remove('open');
+    gameBody.innerHTML = '';
+  };
+
+  function openGame(id) {
+    gameOverlay.classList.add('open');
+    if (id === 'trash') startTrash();
+    if (id === 'circle') startCircle();
+    if (id === 'tree') startTree();
+  }
+
+  // ===== МУСОРКА =====
+  function startTrash() {
+    gameTitle.textContent = '🗑️ Мусорка';
+    gameBody.innerHTML = `
+      <div class="trash-area">
+        <div class="trash-reel"><div class="slot">🗑️</div><div class="slot">🗑️</div><div class="slot">🗑️</div></div>
+        <div class="trash-controls">
+          <button class="btn blue" id="trashSpin">Крутить (10 💎)</button>
+        </div>
+        <div class="msg" id="trashMsg"></div>
+      </div>`;
+    document.getElementById('trashSpin').onclick = () => {
+      if ((userData.brekots || 0) < 10) {
+        document.getElementById('trashMsg').textContent = 'Недостаточно Brekot';
+        return;
+      }
+      addBrekots(-10);
+      const symbols = ['🗑️','🍕','💎','❄️','🎁'];
+      let count = 0;
+      const interval = setInterval(() => {
+        document.querySelectorAll('.trash-reel .slot').forEach(s => {
+          s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        });
+        count++;
+        if (count >= 12) {
+          clearInterval(interval);
+          const win = symbols[Math.floor(Math.random()*symbols.length)];
+          document.querySelectorAll('.trash-reel .slot').forEach(s => s.textContent = win);
+          const prize = Math.random() < 0.3 ? 20 : 0;
+          if (prize > 0) { addBrekots(prize); addXp(5); }
+          document.getElementById('trashMsg').textContent = prize > 0 ? `Выигрыш: +${prize} 💎` : 'Пусто 😢';
+        }
+      }, 100);
+    };
+  }
+
+  // ===== КРУГЛЯШОК =====
+  function startCircle() {
+    gameTitle.textContent = '⭕ Кругляшок';
+    gameBody.innerHTML = `
+      <div class="circle-area" id="circleArea">
+        <div class="circle-target" id="circleTarget" style="left:120px; top:120px;"></div>
+      </div>
+      <div class="msg" id="circleMsg">Успей нажать на кружок!</div>`;
+    let score = 0;
+    const target = document.getElementById('circleTarget');
+    target.onclick = () => {
+      score++;
+      addBrekots(1);
+      addXp(1);
+      moveTarget();
+      if (score >= 20) {
+        document.getElementById('circleMsg').textContent = 'Максимум 20 💎! Молодец!';
+        target.style.display = 'none';
+      }
+    };
+    function moveTarget() {
+      const area = document.getElementById('circleArea');
+      const x = Math.random() * (area.clientWidth - 60);
+      const y = Math.random() * (area.clientHeight - 60);
+      target.style.left = x + 'px';
+      target.style.top = y + 'px';
+    }
+    moveTarget();
+  }
+
+  // ===== ЁЛКА PvP (упрощённо) =====
+  function startTree() {
+    gameTitle.textContent = '🎄 Ёлка PvP';
+    gameBody.innerHTML = `
+      <div class="tree-area">
+        <div class="tree-emoji" id="treeEmoji">🎄</div>
+        <div class="tree-decor" id="treeDecor"></div>
+        <div class="tree-toys-panel">
+          <div class="tree-toy" data-toy="🎁">🎁</div>
+          <div class="tree-toy" data-toy="⭐">⭐</div>
+          <div class="tree-toy" data-toy="🔔">🔔</div>
+        </div>
+        <div class="msg" id="treeMsg">Ждём соперника...</div>
+      </div>`;
+    // Упрощённо: без реального PvP, просто наряди ёлку за 10 кликов
+    let decorated = 0;
+    document.querySelectorAll('.tree-toy').forEach(toy => {
+      toy.onclick = () => {
+        decorated++;
+        document.getElementById('treeDecor').textContent += toy.dataset.toy;
+        addXp(2);
+        if (decorated >= 5) {
+          addBrekots(15);
+          document.getElementById('treeMsg').textContent = 'Ёлка наряжена! +15 💎';
+        }
+      };
+    });
+  }
+
+  // ===== БИЗНЕС =====
+  const BUSINESS_ITEMS = [
+    { id: 'small', name: '🏢 Малый бизнес', desc: 'Приносит 100 Brekot/мин', cost: 1000 },
+    { id: 'neural', name: '🤖 Нейросеть', desc: 'Риск запрета 5% → переработка 1000 Brekot', cost: 5000 },
+    { id: 'factory', name: '🏭 Завод', desc: 'Приносит 10 000 Brekot/мин', cost: 25000 }
+  ];
+
   function renderBusiness() {
     const list = document.getElementById('businessList');
     list.innerHTML = '';
-    const biz = userData.business || {};
-    BUSINESS.forEach(b => {
-      const lvl = biz[b.id]?.level || 0;
-      const item = document.createElement('div');
-      item.className = 'biz-item';
-      item.innerHTML = `
-        <div class="info">
+    BUSINESS_ITEMS.forEach(b => {
+      const owned = userData?.business?.[b.id];
+      const div = document.createElement('div');
+      div.className = 'biz-item';
+      div.innerHTML = `
+        <div>
           <div class="name">${b.name}</div>
-          <div class="desc">${b.desc}</div>
-          <div class="lvl">Уровень: ${lvl}</div>
+          <div class="info">${b.desc} · Стоимость: ${b.cost} 💎</div>
         </div>
-        <button class="btn blue">Улучшить (скоро)</button>
-      `;
-      list.appendChild(item);
+        <button class="btn ${owned ? 'green' : 'blue'}">${owned ? 'Куплено' : 'Купить'}</button>`;
+      if (!owned) {
+        div.querySelector('button').onclick = () => {
+          if ((userData.brekots || 0) < b.cost) { alert('Недостаточно Brekot'); return; }
+          addBrekots(-b.cost);
+          userData.business = userData.business || {};
+          userData.business[b.id] = true;
+          saveProgress();
+          renderBusiness();
+        };
+      }
+      list.appendChild(div);
     });
   }
 
   // Профиль
   const profileOverlay = document.getElementById('profileOverlay');
   document.getElementById('btnProfile').onclick = () => {
-    if (!userData) return;
-    const badge = (userData.verified || currentUser.uid === OWNER_UID) ? VERIFIED_SVG : '';
-    document.getElementById('profileBadge').innerHTML = badge;
-    document.getElementById('profileInfo').innerHTML = `
-      <div class="profile-row"><span>ID</span><span>${currentUser.uid}</span></div>
-      <div class="profile-row"><span>Почта</span><span>${currentUser.email || '—'}</span></div>
-      <div class="profile-row"><span>Имя</span><span>${userData.name || '—'} ${badge}</span></div>
-      <div class="profile-row"><span>Уровень</span><span>${userData.level || 1}</span></div>
-      <div class="profile-row"><span>Brekot</span><span>${userData.brekots || 0}</span></div>
-      <div class="profile-row"><span>XP</span><span>${userData.xp || 0}</span></div>
-    `;
-    document.getElementById('profileName').value = userData.name || '';
+    document.getElementById('profileName').value = currentUser.displayName || '';
     document.getElementById('profileMsg').textContent = '';
     profileOverlay.classList.add('open');
   };
   document.getElementById('btnCloseProfile').onclick = () => profileOverlay.classList.remove('open');
   document.getElementById('btnSaveProfile').onclick = async () => {
-    const newName = document.getElementById('profileName').value.trim();
+    const name = document.getElementById('profileName').value.trim();
     const msg = document.getElementById('profileMsg');
-    if (!newName) { msg.textContent = 'Введите имя'; msg.className = 'msg error'; return; }
+    msg.textContent = '';
     try {
-      await updateProfile(currentUser, { displayName: newName });
-      await updateDoc(doc(db, 'Users', currentUser.uid), { name: newName });
+      if (name) await updateProfile(currentUser, { displayName: name });
+      await updateDoc(doc(db, 'Users', currentUser.uid), { name: name || currentUser.displayName });
       msg.textContent = 'Сохранено'; msg.className = 'msg ok';
       setTimeout(() => profileOverlay.classList.remove('open'), 700);
     } catch (e) { msg.textContent = e.message; msg.className = 'msg error'; }
   };
 
   document.getElementById('btnLogout').onclick = () => signOut(auth);
-
-  // Админка
-  const adminOverlay = document.getElementById('adminOverlay');
-  const adminList = document.getElementById('adminList');
-  document.getElementById('btnAdmin').onclick = () => { loadAdminUsers(); adminOverlay.classList.add('open'); };
-  document.getElementById('btnCloseAdmin').onclick = () => adminOverlay.classList.remove('open');
-
-  async function loadAdminUsers() {
-    adminList.innerHTML = 'Загрузка...';
-    try {
-      const snap = await getDocs(collection(db, 'Users'));
-      adminList.innerHTML = '';
-      snap.forEach(d => {
-        const u = d.data();
-        const uid = d.id;
-        const badge = u.verified ? VERIFIED_SVG : '';
-        const div = document.createElement('div');
-        div.className = 'admin-user';
-        div.innerHTML = `
-          <div class="name">${u.name || u.email || 'Без имени'} ${badge}</div>
-          <div class="meta">${u.email || ''} · ID: ${uid}</div>
-          <div class="meta">Brekot: ${u.brekots || 0} · XP: ${u.xp || 0} · Ур: ${u.level || 1}</div>
-          <div class="admin-inputs">
-            <input type="number" placeholder="Brekot" id="inpB_${uid}" value="${u.brekots || 0}">
-            <input type="number" placeholder="XP" id="inpX_${uid}" value="${u.xp || 0}">
-            <input type="number" placeholder="Ур." id="inpL_${uid}" value="${u.level || 1}">
-            <button class="btn blue" data-act="set">Применить</button>
-          </div>
-          <div class="actions" style="margin-top:8px;">
-            <button class="btn green" data-act="verify">${u.verified ? 'Снять ✔' : 'Выдать ✔'}</button>
-            <button class="btn red" data-act="reset">Сбросить прогресс</button>
-            <button class="btn red" data-act="delete">Удалить аккаунт</button>
-          </div>`;
-        div.querySelectorAll('button').forEach(btn => {
-          btn.onclick = async () => {
-            const act = btn.dataset.act;
-            const ref = doc(db, 'Users', uid);
-            if (act === 'set') {
-              const b = parseInt(document.getElementById('inpB_'+uid).value) || 0;
-              const x = parseInt(document.getElementById('inpX_'+uid).value) || 0;
-              const l = parseInt(document.getElementById('inpL_'+uid).value) || 1;
-              await updateDoc(ref, { brekots: b, xp: x, level: l });
-            }
-            if (act === 'verify') await updateDoc(ref, { verified: !u.verified });
-            if (act === 'reset') {
-              if (!confirm('Сбросить прогресс игрока?')) return;
-              await updateDoc(ref, { brekots: 0, xp: 0, level: 1, games: ['trash'], business: {} });
-            }
-            if (act === 'delete') {
-              if (!confirm('Удалить аккаунт игрока из базы? (сам вход в Firebase Auth не удалится)')) return;
-              await deleteDoc(ref);
-            }
-            loadAdminUsers();
-          };
-        });
-        adminList.appendChild(div);
-      });
-    } catch (e) { adminList.textContent = 'Ошибка: ' + e.message; }
-  }
 </script>
 </body>
-    </html>
+ </html>
