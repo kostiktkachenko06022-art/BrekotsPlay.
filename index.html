@@ -6,26 +6,12 @@
 <title>Brekot — Мини-игры</title>
 <style>
   :root {
-    --bg: #070b14;
-    --panel: #0f1625;
-    --panel-2: #131b2e;
-    --border: #1e2a44;
-    --accent: #5ab0ff;
-    --accent-2: #1a73e8;
-    --gold: #ffd166;
-    --green: #51cf66;
-    --red: #ff6b6b;
-    --text: #eaf2ff;
-    --muted: #8ea0c0;
+    --bg: #070b14; --panel: #0f1625; --panel-2: #131b2e; --border: #1e2a44;
+    --accent: #5ab0ff; --accent-2: #1a73e8; --gold: #ffd166;
+    --green: #51cf66; --red: #ff6b6b; --text: #eaf2ff; --muted: #8ea0c0;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    min-height: 100%;
-    background: radial-gradient(circle at top, #0d1730 0%, #070b14 60%);
-    color: var(--text);
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow-x: hidden;
-  }
+  html, body { min-height: 100%; background: radial-gradient(circle at top, #0d1730 0%, #070b14 60%); color: var(--text); font-family: 'Segoe UI', Arial, sans-serif; overflow-x: hidden; }
   #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
   .auth-screen { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -42,7 +28,6 @@
   .btn.blue:hover { filter: brightness(1.15); }
   .btn.red { background: #c0392b; border-color: #c0392b; }
   .btn.green { background: #27ae60; border-color: #27ae60; }
-  .btn.gold { background: linear-gradient(135deg,#ffb347,#ffd166); color: #000; border: none; }
   .btn.full { width: 100%; padding: 12px; font-size: 15px; }
   .msg { font-size: 13px; margin-top: 10px; }
   .msg.error { color: var(--red); }
@@ -79,33 +64,24 @@
   .game-card .mult { position: absolute; top: 10px; left: 10px; font-size: 11px; background: var(--accent-2); padding: 2px 6px; border-radius: 6px; font-weight: 700; }
 
   .business-list, .upgrades-list { display: flex; flex-direction: column; gap: 10px; }
-  .biz-item { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .biz-item .name { font-weight: 800; }
-  .biz-item .info { font-size: 12px; color: var(--muted); }
+  .biz-item, .upgrade-row { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .biz-item .name, .upgrade-row .u-name { font-weight: 800; }
+  .biz-item .info, .upgrade-row .u-info { font-size: 12px; color: var(--muted); }
 
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .overlay.open { display: flex; }
   .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
   .modal h2 { font-size: 18px; margin-bottom: 14px; }
 
-  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 800; margin-left: 6px; }
-  .badge.admin { background: #c0392b; }
-  .badge.verified { background: var(--accent-2); }
-  .badge.owner { background: linear-gradient(90deg,#ffb347,#ffd166); color: #000; }
-  .badge.mod { background: #4da3ff; }
-
-  /* Мусорка */
   .trash-area { display: flex; flex-direction: column; gap: 14px; align-items: center; }
   .trash-reel { display: flex; gap: 10px; font-size: 40px; }
   .trash-reel .slot { width: 70px; height: 70px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
   .trash-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
-  /* Кругляшок */
   .circle-area { position: relative; width: 100%; height: 300px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
   .circle-target { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 20px rgba(90,176,255,0.7); cursor: pointer; transition: transform .08s; }
   .circle-target:active { transform: scale(0.85); }
 
-  /* Ёлка */
   .tree-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .tree-emoji { font-size: 120px; }
   .tree-decor { font-size: 28px; min-height: 34px; }
@@ -113,24 +89,12 @@
   .tree-toy { font-size: 30px; cursor: pointer; padding: 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
   .tree-toy:hover { border-color: var(--accent); }
 
-  /* Кубик */
   .dice-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .dice { font-size: 100px; transition: transform .2s; }
   .dice.rolling { animation: spin .3s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .upgrade-row { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .upgrade-row .u-name { font-weight: 800; }
-  .upgrade-row .u-info { font-size: 12px; color: var(--muted); }
-
-  .progress-bar { height: 10px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
-  .progress-bar > div { height: 100%; background: linear-gradient(90deg,#5ab0ff,#b3e5ff); }
-
-  /* Таймер до НГ */
-  .ny-timer {
-    background: rgba(15,22,37,0.7); border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px; margin-bottom: 16px; text-align: center;
-  }
+  .ny-timer { background: rgba(15,22,37,0.7); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 16px; text-align: center; }
   .ny-title { font-size: 14px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 8px; }
   .ny-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .ny-block { display: flex; flex-direction: column; align-items: center; min-width: 50px; }
@@ -141,7 +105,6 @@
 <body>
 <canvas id="snow"></canvas>
 
-<!-- Экран входа -->
 <div class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div class="logo">🎮 Brekot</div>
@@ -156,7 +119,6 @@
   </div>
 </div>
 
-<!-- Основной интерфейс -->
 <div class="app" id="app">
   <div class="topbar">
     <div class="logo">🎮 Brekot</div>
@@ -191,32 +153,22 @@
       <button class="nav-tab" data-screen="upgrades">⬆️ УЛУЧШЕНИЯ</button>
     </div>
 
-    <div class="screen active" id="screen-games">
-      <div class="games-grid" id="gamesGrid"></div>
-    </div>
-
-    <div class="screen" id="screen-business">
-      <div class="business-list" id="businessList"></div>
-    </div>
-
-    <div class="screen" id="screen-upgrades">
-      <div class="upgrades-list" id="upgradesList"></div>
-    </div>
+    <div class="screen active" id="screen-games"><div class="games-grid" id="gamesGrid"></div></div>
+    <div class="screen" id="screen-business"><div class="business-list" id="businessList"></div></div>
+    <div class="screen" id="screen-upgrades"><div class="upgrades-list" id="upgradesList"></div></div>
   </div>
 </div>
 
-<!-- Модалка игры -->
 <div class="overlay" id="gameOverlay">
   <div class="modal">
     <h2 id="gameTitle">Игра</h2>
     <div id="gameBody"></div>
-    <div class="modal-actions" style="margin-top:14px; display:flex; justify-content:flex-end;">
+    <div style="margin-top:14px; display:flex; justify-content:flex-end;">
       <button class="btn" id="btnCloseGame">Закрыть</button>
     </div>
   </div>
 </div>
 
-<!-- Профиль -->
 <div class="overlay" id="profileOverlay">
   <div class="modal">
     <h2>Профиль</h2>
@@ -229,7 +181,6 @@
   </div>
 </div>
 
-<!-- Админка -->
 <div class="overlay" id="adminOverlay">
   <div class="modal">
     <h2>🛡 Админка</h2>
@@ -242,14 +193,8 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-    onAuthStateChanged, signOut, updateProfile
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp,
-    collection, getDocs
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDC9J0y1D-UOTMqLr42kP-KidUjZTxcRcQ",
@@ -264,19 +209,15 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-
   const OWNER_UID = "EAljnD7ihRaSCJHxlvxcHXp2Jas1";
 
-  // ===== Снег =====
+  // Снег
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
   let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
   window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
   const flakes = [];
-  for (let i = 0; i < 120; i++) flakes.push({
-    x: Math.random()*W, y: Math.random()*H, r: Math.random()*2+0.5,
-    vy: Math.random()*1.3+0.4, vx: Math.random()*0.5-0.25, o: Math.random()*0.5+0.25
-  });
+  for (let i = 0; i < 120; i++) flakes.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*2+0.5, vy: Math.random()*1.3+0.4, vx: Math.random()*0.5-0.25, o: Math.random()*0.5+0.25 });
   function drawSnow() {
     ctx.clearRect(0,0,W,H);
     for (const f of flakes) {
@@ -290,7 +231,7 @@
   }
   drawSnow();
 
-  // ===== Таймер до НГ =====
+  // Таймер до НГ
   function updateNY() {
     const now = new Date();
     let target = new Date(now.getFullYear()+1, 0, 1, 0, 0, 0);
@@ -320,17 +261,13 @@
   function setAuthMode(mode) {
     authMode = mode;
     if (mode === 'register') {
-      nameField.style.display = 'block';
-      repeatField.style.display = 'block';
+      nameField.style.display = 'block'; repeatField.style.display = 'block';
       btnAuthSubmit.textContent = 'Зарегистрироваться';
-      switchText.textContent = 'Уже есть аккаунт?';
-      switchAuth.textContent = 'Войти';
+      switchText.textContent = 'Уже есть аккаунт?'; switchAuth.textContent = 'Войти';
     } else {
-      nameField.style.display = 'none';
-      repeatField.style.display = 'none';
+      nameField.style.display = 'none'; repeatField.style.display = 'none';
       btnAuthSubmit.textContent = 'Войти';
-      switchText.textContent = 'Нет аккаунта?';
-      switchAuth.textContent = 'Зарегистрироваться';
+      switchText.textContent = 'Нет аккаунта?'; switchAuth.textContent = 'Зарегистрироваться';
     }
     authMsg.textContent = '';
   }
@@ -380,13 +317,8 @@
       await setDoc(ref, {
         name: user.displayName || user.email,
         email: user.email,
-        brekots: 0,
-        xp: 0,
-        level: 1,
-        cups: 0,
-        games: {},
-        upgrades: {},
-        business: {},
+        brekots: 0, xp: 0, level: 1, cups: 0,
+        games: {}, upgrades: {}, business: {},
         verified: user.uid === OWNER_UID,
         role: user.uid === OWNER_UID ? 'owner' : 'user',
         createdAt: serverTimestamp()
@@ -396,7 +328,7 @@
   }
 
   async function saveProgress() {
-    if (!currentUser) return;
+    if (!currentUser || !userData) return;
     await updateDoc(doc(db, 'Users', currentUser.uid), {
       brekots: Math.floor(userData.brekots || 0),
       xp: Math.floor(userData.xp || 0),
@@ -409,28 +341,21 @@
   }
 
   function updateUI() {
-    if (!userData) return;
+    if (!userData || !currentUser) return;
     document.getElementById('topBrekots').textContent = Math.floor(userData.brekots || 0);
     document.getElementById('topXp').textContent = Math.floor(userData.xp || 0);
     document.getElementById('topLevel').textContent = userData.level || 1;
     document.getElementById('topCups').textContent = userData.cups || 0;
     document.getElementById('myId').textContent = currentUser.uid.slice(0, 8) + '...';
     document.getElementById('myIdStat').style.display = 'flex';
-    const isOwner = currentUser.uid === OWNER_UID;
-    document.getElementById('btnAdmin').style.display = isOwner ? 'inline-block' : 'none';
+    document.getElementById('btnAdmin').style.display = currentUser.uid === OWNER_UID ? 'inline-block' : 'none';
   }
 
-  function addBrekots(n) {
-    userData.brekots = (userData.brekots || 0) + n;
-    if (userData.brekots < 0) userData.brekots = 0;
-    updateUI();
-    saveProgress();
-  }
+  function addBrekots(n) { userData.brekots = Math.max(0, (userData.brekots || 0) + n); updateUI(); saveProgress(); }
   function addXp(n) {
     userData.xp = (userData.xp || 0) + n;
     while (userData.xp >= 100 && userData.level < 100) { userData.xp -= 100; userData.level++; }
-    updateUI();
-    saveProgress();
+    updateUI(); saveProgress();
   }
   function addCups(n) { userData.cups = (userData.cups || 0) + n; updateUI(); saveProgress(); }
 
@@ -483,7 +408,6 @@
     if (id === 'dice') startDice();
   }
 
-  // Мусорка
   function startTrash() {
     gameTitle.textContent = '🗑️ Мусорка';
     const mult = 1 + ((userData?.upgrades?.trash || 0) * 0.1);
@@ -514,7 +438,6 @@
     };
   }
 
-  // Кругляшок
   function startCircle() {
     gameTitle.textContent = '⭕ Кругляшок';
     const mult = 1 + ((userData?.upgrades?.circle || 0) * 0.1);
@@ -538,4 +461,179 @@
     moveTarget();
   }
 
-  //
+  function startTree() {
+    gameTitle.textContent = '🎄 Ёлка PvP';
+    const mult = 1 + ((userData?.upgrades?.tree || 0) * 0.1);
+    gameBody.innerHTML = `
+      <div class="tree-area">
+        <div class="tree-emoji" id="treeEmoji">🎄</div>
+        <div class="tree-decor" id="treeDecor"></div>
+        <div class="tree-toys-panel">
+          <div class="tree-toy" data-toy="🎁">🎁</div>
+          <div class="tree-toy" data-toy="⭐">⭐</div>
+          <div class="tree-toy" data-toy="🔔">🔔</div>
+        </div>
+        <div class="msg" id="treeMsg">Наряди ёлку (5 украшений) × Множитель: x${mult.toFixed(1)}</div>
+      </div>`;
+    let decorated = 0;
+    document.querySelectorAll('.tree-toy').forEach(toy => {
+      toy.onclick = () => {
+        decorated++;
+        document.getElementById('treeDecor').textContent += toy.dataset.toy;
+        addXp(2);
+        if (decorated >= 5) {
+          const prize = Math.floor(15 * mult);
+          addBrekots(prize);
+          addCups(1);
+          document.getElementById('treeMsg').textContent = `Ёлка наряжена! +${prize} 💎`;
+        }
+      };
+    });
+  }
+
+  function startDice() {
+    gameTitle.textContent = '🎲 Кубик удачи';
+    gameBody.innerHTML = `
+      <div class="dice-area">
+        <div class="dice" id="dice">🎲</div>
+        <button class="btn blue" id="diceRoll">Бросить (20 💎)</button>
+        <div class="msg" id="diceMsg"></div>
+      </div>`;
+    document.getElementById('diceRoll').onclick = () => {
+      if ((userData.brekots || 0) < 20) { document.getElementById('diceMsg').textContent = 'Недостаточно Brekot'; return; }
+      addBrekots(-20);
+      const dice = document.getElementById('dice');
+      dice.classList.add('rolling');
+      const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+      let count = 0;
+      const interval = setInterval(() => {
+        dice.textContent = faces[Math.floor(Math.random()*6)];
+        count++;
+        if (count >= 10) {
+          clearInterval(interval);
+          dice.classList.remove('rolling');
+          const roll = Math.floor(Math.random()*6)+1;
+          dice.textContent = faces[roll-1];
+          if (roll === 6) { addBrekots(80); addXp(10); addCups(1); document.getElementById('diceMsg').textContent = '🎉 Шестёрка! +80 💎'; }
+          else if (roll >= 4) { addBrekots(40); addXp(5); document.getElementById('diceMsg').textContent = 'Хорошо! +40 💎'; }
+          else { document.getElementById('diceMsg').textContent = 'Не повезло 😢'; }
+        }
+      }, 80);
+    };
+  }
+
+  // Бизнес
+  const BUSINESS_ITEMS = [
+    { id: 'small', name: '🏢 Малый бизнес', desc: 'Приносит 100 Brekot/мин', cost: 1000 },
+    { id: 'neural', name: '🤖 Нейросеть', desc: 'Риск запрета 5% → переработка 1000 Brekot', cost: 5000 },
+    { id: 'factory', name: '🏭 Завод', desc: 'Приносит 10 000 Brekot/мин', cost: 25000 }
+  ];
+  function renderBusiness() {
+    const list = document.getElementById('businessList');
+    if (!list) return;
+    list.innerHTML = '';
+    BUSINESS_ITEMS.forEach(b => {
+      const owned = userData?.business?.[b.id];
+      const div = document.createElement('div');
+      div.className = 'biz-item';
+      div.innerHTML = `
+        <div>
+          <div class="name">${b.name}</div>
+          <div class="info">${b.desc} · Стоимость: ${b.cost} 💎</div>
+        </div>
+        <button class="btn ${owned ? 'green' : 'blue'}">${owned ? 'Куплено' : 'Купить'}</button>`;
+      if (!owned) {
+        div.querySelector('button').onclick = () => {
+          if ((userData.brekots || 0) < b.cost) { alert('Недостаточно Brekot'); return; }
+          addBrekots(-b.cost);
+          userData.business = userData.business || {};
+          userData.business[b.id] = true;
+          saveProgress();
+          renderBusiness();
+        };
+      }
+      list.appendChild(div);
+    });
+  }
+
+  // Улучшения
+  const UPGRADES = [
+    { id: 'trash', name: '🗑️ Улучшение Мусорки', desc: '+10% к выигрышу', cost: 500 },
+    { id: 'circle', name: '⭕ Улучшение Кругляшка', desc: '+10% к выгоде', cost: 500 },
+    { id: 'tree', name: '🎄 Улучшение Ёлки', desc: '+10% к призу', cost: 500 },
+    { id: 'dice', name: '🎲 Улучшение Кубика', desc: '+10% к призу', cost: 500 }
+  ];
+  function renderUpgrades() {
+    const list = document.getElementById('upgradesList');
+    if (!list) return;
+    list.innerHTML = '';
+    UPGRADES.forEach(u => {
+      const lvl = userData?.upgrades?.[u.id] || 0;
+      const cost = u.cost * (lvl + 1);
+      const div = document.createElement('div');
+      div.className = 'upgrade-row';
+      div.innerHTML = `
+        <div>
+          <div class="u-name">${u.name} <span style="color:#5ab0ff">Ур. ${lvl}</span></div>
+          <div class="u-info">${u.desc} · Стоимость: ${cost} 💎</div>
+        </div>
+        <button class="btn blue">Купить</button>`;
+      div.querySelector('button').onclick = () => {
+        if ((userData.brekots || 0) < cost) { alert('Недостаточно Brekot'); return; }
+        addBrekots(-cost);
+        userData.upgrades = userData.upgrades || {};
+        userData.upgrades[u.id] = lvl + 1;
+        saveProgress();
+        renderUpgrades();
+        renderGames();
+      };
+      list.appendChild(div);
+    });
+  }
+
+  // Профиль
+  const profileOverlay = document.getElementById('profileOverlay');
+  document.getElementById('btnProfile').onclick = () => {
+    document.getElementById('profileName').value = currentUser.displayName || '';
+    document.getElementById('profileMsg').textContent = '';
+    profileOverlay.classList.add('open');
+  };
+  document.getElementById('btnCloseProfile').onclick = () => profileOverlay.classList.remove('open');
+  document.getElementById('btnSaveProfile').onclick = async () => {
+    const name = document.getElementById('profileName').value.trim();
+    const msg = document.getElementById('profileMsg');
+    msg.textContent = '';
+    try {
+      if (name) await updateProfile(currentUser, { displayName: name });
+      await updateDoc(doc(db, 'Users', currentUser.uid), { name: name || currentUser.displayName });
+      msg.textContent = 'Сохранено'; msg.className = 'msg ok';
+      setTimeout(() => profileOverlay.classList.remove('open'), 700);
+    } catch (e) { msg.textContent = e.message; msg.className = 'msg error'; }
+  };
+
+  // Админка
+  const adminOverlay = document.getElementById('adminOverlay');
+  document.getElementById('btnAdmin').onclick = async () => {
+    const body = document.getElementById('adminBody');
+    body.innerHTML = 'Загрузка...';
+    adminOverlay.classList.add('open');
+    const snap = await getDocs(collection(db, 'Users'));
+    body.innerHTML = '';
+    snap.forEach(d => {
+      const u = d.data();
+      const div = document.createElement('div');
+      div.className = 'biz-item';
+      div.innerHTML = `
+        <div>
+          <div class="name">${u.name || u.email} ${u.verified ? '✔' : ''}</div>
+          <div class="info">ID: ${d.id} · 💎 ${u.brekots || 0} · Ур. ${u.level || 1}</div>
+        </div>`;
+      body.appendChild(div);
+    });
+  };
+  document.getElementById('btnCloseAdmin').onclick = () => adminOverlay.classList.remove('open');
+
+  document.getElementById('btnLogout').onclick = () => signOut(auth);
+</script>
+</body>
+                                                                     </html>
